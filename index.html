@@ -3,51 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
 <title>Santa List · Privacy Policy</title>
 <style>
-  :root { color-scheme: light; }
-  body { margin: 0; background: #FBF7F2; color: #1F1A17; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 4px; }
-  h2 { font-size: 20px; margin: 36px 0 8px; }
-  .muted { color: #6B625C; }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
-  a { color: #B23A2E; }
-  .box { background: #fff; border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #EDE5DC; }
-  th { font-weight: 600; }
+  /* Same fonts and colours as the app (lib/ui/theme). Fonts are SIL OFL. */
+  @font-face { font-family: "Fraunces"; src: url("fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Italic.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
+
+  :root {
+    color-scheme: light;
+    --canvas: #FAF7F2; --raised: #FFFFFF; --divider: #E6DFD4;
+    --ink: #1F1A17; --ink-2: #6B625A; --accent: #B42318;
+    --gold: #C9A04E; --gold-light: #E2C886;
+    --serif: "Fraunces", Georgia, serif; --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/24px var(--sans); position: relative; }
+  .snow { position: absolute; top: 0; left: 0; width: 100%; height: 220px; pointer-events: none; }
+  main { position: relative; max-width: 680px; margin: 0 auto; padding: 32px 24px 72px; }
+
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 600 20px/24px var(--serif); }
+  .overline { margin: 40px 0 8px; font: 600 12px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { margin: 0; font: 600 34px/40px var(--serif); }
+  .tagline { margin: 8px 0 0; font: italic 400 18px/26px var(--serif); color: var(--ink-2); }
+  .meta { margin: 12px 0 0; font: 500 13px/18px var(--sans); color: var(--ink-2); }
+
+  .panel { background: var(--raised); border-radius: 20px; padding: 20px; margin: 24px 0; }
+  .panel.gold { box-shadow: inset 0 0 0 1.5px var(--gold-light); }
+  .panel > :first-child { margin-top: 0; } .panel > :last-child { margin-bottom: 0; }
+
+  h2 { margin: 40px 0 8px; font: 600 24px/30px var(--serif); scroll-margin-top: 24px; }
+  h3 { margin: 20px 0 4px; font: 600 17px/24px var(--sans); }
+  .muted { color: var(--ink-2); }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  ul { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows li { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--divider); }
+  .rows li:first-child { padding-top: 0; } .rows li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .rows strong { display: block; font: 600 16px/22px var(--sans); }
+  .rows span { display: block; margin-top: 2px; font: 400 15px/22px var(--sans); color: var(--ink-2); }
+
+  .toc { columns: 2; column-gap: 24px; padding-left: 20px; margin: 0; font: 500 15px/20px var(--sans); }
+  .toc li { margin: 0 0 8px; break-inside: avoid; }
+  .toc a { color: var(--ink); text-decoration: none; } .toc a:hover { color: var(--accent); }
+  @media (max-width: 480px) { .toc { columns: 1; } h1 { font-size: 30px; line-height: 36px; } }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--divider); font: 500 13px/18px var(--sans); color: var(--ink-2); }
 </style>
 </head>
 <body>
+<!-- Snowfall band, like the top of the app's screens. -->
+<svg class="snow" viewBox="0 0 390 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <g fill="#C9BEB0" opacity=".55">
+    <circle cx="22" cy="28" r="2"/><circle cx="64" cy="96" r="1.5"/><circle cx="108" cy="40" r="2.5"/>
+    <circle cx="150" cy="120" r="1.5"/><circle cx="196" cy="22" r="2"/><circle cx="238" cy="78" r="1.5"/>
+    <circle cx="282" cy="140" r="2"/><circle cx="318" cy="36" r="1.5"/><circle cx="362" cy="104" r="2.5"/>
+    <circle cx="40" cy="168" r="1.5"/><circle cx="128" cy="186" r="2"/><circle cx="214" cy="164" r="1.5"/>
+    <circle cx="300" cy="196" r="1.5"/><circle cx="376" cy="176" r="2"/>
+  </g>
+  <g fill="#C9A04E">
+    <path d="M342 58 l2.2 6.3 6.3 2.2 -6.3 2.2 -2.2 6.3 -2.2 -6.3 -6.3 -2.2 6.3 -2.2z"/>
+    <path d="M318 90 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2z" opacity=".8"/>
+    <path d="M362 26 l1 2.8 2.8 1 -2.8 1 -1 2.8 -1 -2.8 -2.8 -1 2.8 -1z" opacity=".7"/>
+  </g>
+</svg>
+
 <main>
-  <h1>Santa List Privacy Policy</h1>
-  <p class="muted">Effective 7 December 2026</p>
+  <span class="wordmark" aria-label="Santa List">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/>
+      <path d="M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8z"/><path d="M12 8c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/>
+    </svg>
+    Santa List
+  </span>
 
-  <p>Santa List is an app for running Secret Santa in a group: people join a group, write a wishlist, the organiser draws names, and everyone finds out who their Santa was on gift day. This policy explains what information the app collects, why, who can see it, and how to delete it.</p>
+  <p class="overline">Privacy policy</p>
+  <h1>Your data, kept simple</h1>
+  <p class="tagline">Only what's needed to run your Secret Santa.</p>
+  <p class="meta">Effective 7 December 2026</p>
 
-  <p>Santa List is made by <strong>Vivek Thomas</strong> ("we"). Contact: <a href="mailto:omegappsconnect@gmail.com">omegappsconnect@gmail.com</a>.</p>
-
-  <div class="box">
-    <strong>In short:</strong> we collect only what's needed to run your Secret Santa. We don't sell your data, we don't show ads, and nobody (including the organiser and us through the app) can see who drew whom before the reveal.
+  <div class="panel gold">
+    <p><strong>In short:</strong> we collect only what's needed to run your Secret Santa. We don't sell your data and we don't show ads. Nobody can see who drew whom before the reveal, not even the organiser.</p>
   </div>
 
-  <h2>1. Information we collect</h2>
-  <table>
-    <tr><th>What</th><th>Why</th></tr>
-    <tr><td><strong>Account details:</strong> your email address, and your name if you sign in with Google</td><td>To sign you in and keep your account secure.</td></tr>
-    <tr><td><strong>Profile:</strong> the display name, team, pronouns and "About me" text you enter</td><td>So people in your groups know who you are and your Santa can pick a good gift.</td></tr>
-    <tr><td><strong>Groups and events:</strong> groups you create or join, your role, events you join, whether you've bought your gift</td><td>To run the Secret Santa.</td></tr>
-    <tr><td><strong>Wishlist:</strong> the items, notes, prices and links you add</td><td>So your Santa can see what you'd like after the draw.</td></tr>
-    <tr><td><strong>Secret notes, guesses and reports:</strong> notes between you and your Santa or your Christmas Friend, your guess of who your Santa is, and notes you report</td><td>For the anonymous chat, the guessing game and keeping the chat safe.</td></tr>
-    <tr><td><strong>Encryption keys:</strong> a public key on your profile and a private key stored in your account and on your device</td><td>To keep the draw results secret until the reveal.</td></tr>
-    <tr><td><strong>Usage data</strong> (Google Analytics for Firebase): which screens are opened, app version, device model, operating system, country/region and an app-instance identifier</td><td>To understand which parts of the app are used and fix problems. We don't link this to your name or email.</td></tr>
-    <tr><td><strong>Device integrity check</strong> (Firebase App Check, using Google Play Integrity or Apple App Attest)</td><td>To make sure requests come from the real Santa List app and protect your data from abuse.</td></tr>
-  </table>
-  <p>We don't collect your location, contacts, photos, or payment information. Reminders (wishlist deadline, draw, gift day, reveal) are scheduled on your device and don't send data to us.</p>
+  <p>Santa List is an app for running Secret Santa in a group. People join a group, write a wishlist, the organiser draws names, and on gift day everyone finds out who their Santa was. This policy explains what the app collects, why, who can see it, how long we keep it and how to delete it.</p>
+  <p>Santa List is made by <strong>Vivek Thomas</strong> ("we"). Contact: <a href="mailto:omegappsconnect@gmail.com">omegappsconnect@gmail.com</a>.</p>
 
-  <h2>2. Who can see your information</h2>
+  <div class="panel">
+    <ol class="toc">
+      <li><a href="#collect">What we collect</a></li>
+      <li><a href="#see">Who can see it</a></li>
+      <li><a href="#share">Service providers and the law</a></li>
+      <li><a href="#keep">How long we keep it</a></li>
+      <li><a href="#delete-account">Deleting your account</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <h2 id="collect">1. What we collect</h2>
+  <div class="panel">
+    <ul class="rows">
+      <li><strong>Account details</strong><span>Your email address, and your name if you sign in with Google. Used to sign you in and keep your account secure.</span></li>
+      <li><strong>Profile</strong><span>The display name, team, pronouns and "About me" you enter, so people in your groups know who you are and your Santa can pick a good gift.</span></li>
+      <li><strong>Groups and events</strong><span>Groups you create or join, your role, events you join and whether you've bought your gift. Used to run the Secret Santa.</span></li>
+      <li><strong>Wishlist</strong><span>The items, notes, prices and links you add, so your Santa can see what you'd like after the draw.</span></li>
+      <li><strong>Secret notes, guesses and reports</strong><span>Notes between you and your Santa or your Christmas Friend, your guess of who your Santa is, and notes you report. Used for the anonymous chat, the guessing game and keeping the chat safe.</span></li>
+      <li><strong>Encryption keys</strong><span>A public key on your profile and a private key stored in your account and on your device. Used to keep the draw secret until the reveal.</span></li>
+      <li><strong>Usage data</strong><span>Through Google Analytics for Firebase: which screens are opened, app version, device model, operating system, country or region, and an app-instance identifier. Used to see which parts of the app are used and to fix problems. We don't link it to your name or email.</span></li>
+      <li><strong>Device integrity check</strong><span>Through Firebase App Check, using Google Play Integrity or Apple App Attest. Used to make sure requests come from the real Santa List app.</span></li>
+    </ul>
+  </div>
+  <p class="muted">We don't collect your location, contacts, photos or payment details. Reminders (wishlist deadline, draw, gift day, reveal) are scheduled on your device and don't send anything to us.</p>
+
+  <h2 id="see">2. Who can see your information</h2>
   <ul>
     <li><strong>Your profile</strong> (display name, team, pronouns and "About me") can be seen by other Santa List users, such as the people in your groups.</li>
     <li><strong>People in your group</strong> can see which events you've joined and whether you have a wishlist.</li>
@@ -58,34 +133,50 @@
     <li><strong>Group organisers and we</strong> can read notes that someone has reported, to moderate them.</li>
   </ul>
 
-  <h2>3. Service providers</h2>
+  <h2 id="share">3. Service providers and the law</h2>
   <p>Santa List runs on Google Firebase (Authentication, Cloud Firestore, Hosting, Analytics and App Check), operated by Google. Your data is stored on Google Cloud servers in Mumbai, India (asia-south1). If you sign in with Google, Google shares your name and email with the app. Google processes this data under the <a href="https://firebase.google.com/support/privacy">Firebase privacy and security terms</a>.</p>
   <p>We don't sell, rent or share your personal information with anyone else, and we don't use it for advertising.</p>
+  <p>We may disclose information when we're legally required to, for example in response to a valid order or request from a court, law enforcement or a government agency under applicable law, including India's Information Technology Act, 2000 and the rules made under it.</p>
 
-  <h2>4. How long we keep it</h2>
-  <p>We keep your information while you have an account. Events can be archived by the organiser after gift day. When you delete your account, we delete your data as described below.</p>
+  <h2 id="keep">4. How long we keep it</h2>
+  <p>We keep your information while you have an account. Organisers can archive events after gift day.</p>
+  <p>When you delete your account, we keep a <strong>locked copy</strong> of some details for <strong>180 days</strong> after deletion, as India's Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 require. Section 5 lists what the copy contains. Only we can access it, and we use it only to meet legal obligations, such as responding to lawful requests from authorities. It's deleted automatically once the 180 days are over.</p>
 
   <h2 id="delete-account">5. Deleting your account and data</h2>
-  <p><strong>In the app:</strong> open your Profile and tap <strong>Delete account</strong>. For your security, the app asks you to have signed in within the last 5 minutes.</p>
-  <p>This permanently deletes your sign-in account, your profile, your encryption keys and your group memberships.</p>
-  <p>Some information stays with an event you already took part in, because other people's Secret Santa depends on it: your name as it appears in that event, your wishlist (after the draw), notes you sent, and the reveal list. These are visible only to that event's participants.</p>
-  <p><strong>Without the app:</strong> email <a href="mailto:omegappsconnect@gmail.com?subject=Delete%20my%20Santa%20List%20account">omegappsconnect@gmail.com</a> from the address you signed in with, with the subject "Delete my Santa List account". We'll delete your account and data within 30 days and confirm by email.</p>
-  <p>To turn off usage analytics, contact us and we'll delete the analytics data associated with your device.</p>
+  <div class="panel">
+    <h3>In the app</h3>
+    <p>Open your <strong>Profile</strong> and tap <strong>Delete account</strong>. For your security, you need to have signed in within the last 5 minutes.</p>
+    <h3>Without the app</h3>
+    <p>Email <a href="mailto:omegappsconnect@gmail.com?subject=Delete%20my%20Santa%20List%20account">omegappsconnect@gmail.com</a> from the address you signed in with, with the subject "Delete my Santa List account". We'll delete your account within 30 days and confirm by email.</p>
+  </div>
 
-  <h2>6. Security</h2>
-  <p>Data is sent over encrypted connections (HTTPS). Access to your data is restricted by security rules so people can only see what's described above. Draw results are encrypted until the reveal. No system is perfectly secure, but we work to protect your information.</p>
+  <h3>Removed straight away</h3>
+  <p>Your sign-in account, your profile, your encryption keys, your notifications and your group memberships. You disappear from the app for everyone else.</p>
 
-  <h2>7. Children</h2>
+  <h3>Kept, locked, for 180 days</h3>
+  <p>Your email address, display name, team, pronouns, "About me", the date your profile was created, the groups you belonged to and the date you deleted your account. Only we can access this copy (see section 4). It's then deleted automatically.</p>
+
+  <h3>Kept with past events</h3>
+  <p>Some information stays with events you already took part in, because other people's Secret Santa depends on it: your name as it appears in that event, your wishlist (after the draw), notes you sent and the reveal list. Only that event's participants can see it.</p>
+
+  <p class="muted">To have the analytics data linked to your device deleted, contact us.</p>
+
+  <h2 id="security">6. Security</h2>
+  <p>Data is sent over encrypted connections (HTTPS). Security rules limit access so people can see only what's described above. Draw results are encrypted until the reveal. No system is perfectly secure, but we work to protect your information.</p>
+
+  <h2 id="children">7. Children</h2>
   <p>Santa List is not intended for children under 13, and we don't knowingly collect information from them. If you believe a child has given us information, contact us and we'll delete it.</p>
 
-  <h2>8. Your rights</h2>
-  <p>You can view and edit your profile and wishlist in the app at any time, and delete your account as described above. Depending on where you live, you may have other rights, such as asking for a copy of your data. Contact us to exercise them.</p>
+  <h2 id="rights">8. Your rights</h2>
+  <p>You can view and edit your profile and wishlist in the app at any time, and delete your account as described above. Depending on where you live, including under India's Digital Personal Data Protection Act, 2023, you may have other rights, such as asking for a copy of your data or correcting it. Contact us to use them.</p>
 
-  <h2>9. Changes to this policy</h2>
-  <p>If we change this policy, we'll update the date at the top and, for significant changes, let you know in the app.</p>
+  <h2 id="changes">9. Changes to this policy</h2>
+  <p>If we change this policy, we'll update the date at the top. For significant changes, we'll also tell you in the app.</p>
 
-  <h2>10. Contact</h2>
-  <p>Questions about privacy: <a href="mailto:omegappsconnect@gmail.com">omegappsconnect@gmail.com</a>.</p>
+  <h2 id="contact">10. Contact</h2>
+  <p>Questions about privacy or a data request: <a href="mailto:omegappsconnect@gmail.com">omegappsconnect@gmail.com</a>.</p>
+
+  <footer>© 2026 Vivek Thomas · Santa List</footer>
 </main>
 </body>
 </html>
